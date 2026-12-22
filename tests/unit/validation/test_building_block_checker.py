@@ -59,6 +59,13 @@ class TestLoadCatalog:
         checker = BuildingBlockChecker.from_file(p)
         assert len(checker._catalog) == 1
 
+    def test_comment_with_smiles_word_is_not_a_csv_header(self, tmp_path):
+        p = tmp_path / "stock.smi"
+        p.write_text("# SMILES catalog\nCCO\nO\n")
+        checker = BuildingBlockChecker.from_file(p)
+        assert canonical("CCO") in checker._catalog
+        assert canonical("O") in checker._catalog
+
     def test_inchi_key_policy_stores_keys(self, tmp_path):
         p = tmp_path / "cat.smi"
         p.write_text("C1=CC=CC=C1\n")
