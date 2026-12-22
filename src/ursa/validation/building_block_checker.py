@@ -149,7 +149,8 @@ class BuildingBlockChecker:
         with open(catalog_path, newline="") as f:
             first = f.readline()
             f.seek(0)
-            if "smiles" in first.lower():
+            header = next(csv.reader([first]), [])
+            if any(c.lower() == "smiles" for c in header):
                 reader = csv.DictReader(f)
                 col = next(
                     c for c in (reader.fieldnames or []) if c.lower() == "smiles"
